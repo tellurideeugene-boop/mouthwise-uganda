@@ -1,244 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MOUTHWISE UGANDA works to raise awareness of oral health, support prevention, and connect communities affected by oral diseases with help and information.">
-  <meta name="theme-color" content="#0b6b57">
-  <title>MOUTHWISE UGANDA | Better Oral Health, Stronger Communities</title>
+  <meta name="description" content="MOUTHWISE UGANDA promotes oral-health awareness, prevention, education and community collaboration.">
+  <title>MOUTHWISE UGANDA | Healthy smiles, stronger communities</title>
   <style>
-    :root {
-      --green: #0b6b57;
-      --green-dark: #06483d;
-      --mint: #e9f6f1;
-      --gold: #f2b84b;
-      --ink: #17332e;
-      --muted: #5b706a;
-      --paper: #fbfdfc;
-      --white: #fff;
-      --line: #dce9e4;
-      --shadow: 0 18px 45px rgba(6,72,61,.10);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.65; }
-    a { color: inherit; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
-    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: .3px; color: var(--green-dark); }
-    .mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: var(--green); color: white; font-size: 23px; }
-    .brand small { display: block; font-size: 10px; letter-spacing: 1.7px; color: var(--muted); font-weight: 700; }
-    nav { display: flex; align-items: center; gap: 23px; }
-    nav a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 700; }
-    nav a:hover { color: var(--green); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 999px; background: var(--green); color: white; text-decoration: none; font-weight: 700; border: 2px solid var(--green); transition: .2s; }
-    .btn:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-1px); }
-    .btn.light { background: transparent; color: var(--green); }
-    .hero { padding: 82px 0 76px; background: radial-gradient(circle at 85% 15%, #d9f0e7 0, transparent 30%), linear-gradient(135deg,#f3faf6,#fff 60%); overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 55px; align-items: center; }
-    .eyebrow { display: inline-block; padding: 7px 12px; border-radius: 999px; background: #dff2e9; color: var(--green-dark); font-size: 12px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
-    h1 { margin: 18px 0; max-width: 720px; font-size: clamp(40px,6vw,66px); line-height: 1.04; letter-spacing: -2.5px; color: var(--green-dark); }
-    h1 span { color: var(--green); }
-    .lead { max-width: 620px; font-size: 18px; color: var(--muted); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
-    .hero-art { min-height: 340px; border-radius: 32px; background: linear-gradient(145deg,#0b6b57,#073f37); box-shadow: var(--shadow); padding: 30px; color: white; position: relative; display: flex; align-items: center; justify-content: center; }
-    .smile { width: min(100%,320px); aspect-ratio: 1; border-radius: 50%; background: #f8fffb; display: grid; place-items: center; color: var(--green); font-size: 120px; box-shadow: 0 20px 50px rgba(0,0,0,.15); }
-    .art-note { position: absolute; bottom: 23px; right: 23px; background: var(--gold); color: #3c321b; border-radius: 15px; padding: 11px 15px; font-size: 13px; font-weight: 800; }
-    section { padding: 76px 0; }
-    .section-head { max-width: 700px; margin-bottom: 34px; }
-    .section-head h2 { margin: 10px 0; font-size: clamp(29px,4vw,42px); line-height: 1.15; color: var(--green-dark); letter-spacing: -1px; }
-    .section-head p { color: var(--muted); margin: 0; }
-    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-    .card { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: 0 8px 25px rgba(6,72,61,.04); }
-    .icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: var(--mint); font-size: 24px; }
-    .card h3 { margin: 17px 0 7px; color: var(--green-dark); font-size: 20px; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-    .about { background: var(--mint); }
-    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; }
-    .quote { padding: 30px; border-radius: 24px; background: var(--green); color: white; box-shadow: var(--shadow); }
-    .quote strong { display: block; font-size: 28px; line-height: 1.2; margin-bottom: 12px; }
-    .quote p { color: #d9eee7; margin: 0; }
-    .about-copy h2 { margin: 0 0 15px; color: var(--green-dark); font-size: 38px; line-height: 1.15; }
-    .about-copy p { color: var(--muted); }
-    .pill-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
-    .pill { border: 1px solid #c5dfd4; color: var(--green-dark); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; background: rgba(255,255,255,.65); }
-    .photo-section { background: #fff; }
-    .photo-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; }
-    .photo-card { overflow: hidden; border-radius: 22px; background: var(--mint); border: 1px solid var(--line); }
-    .photo-card img { display: block; width: 100%; height: 320px; object-fit: cover; }
-    .photo-caption { padding: 18px 20px; }
-    .photo-caption h3 { margin: 0 0 5px; color: var(--green-dark); }
-    .photo-caption p { margin: 0; color: var(--muted); font-size: 14px; }
-    .photo-credit { margin-top: 12px; font-size: 12px; color: var(--muted); }
-    .photo-credit a { color: var(--green); }
-    .partner { background: #fff; }
-    .partner-panel { padding: 40px; border-radius: 28px; background: linear-gradient(135deg,#083f36,#0b6b57); color: white; display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; align-items: center; }
-    .partner-panel h2 { font-size: clamp(28px,4vw,40px); line-height: 1.15; margin: 0 0 12px; }
-    .partner-panel p { color: #d9eee7; margin: 0; }
-    .partner-panel .btn { background: var(--gold); border-color: var(--gold); color: #3c321b; justify-self: end; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-    .contact-grid h2 { color: var(--green-dark); font-size: 38px; line-height: 1.15; margin: 0 0 14px; }
-    .contact-grid p { color: var(--muted); }
-    .contact-box { padding: 27px; border: 1px solid var(--line); border-radius: 20px; background: white; }
-    .contact-box a { color: var(--green); font-weight: 700; }
-    footer { background: #073f37; color: #d9eee7; padding: 28px 0; font-size: 13px; }
-    .footer-row { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    footer strong { color: white; }
-    @media (max-width: 800px) {
-      nav { gap: 12px; } nav a:not(.btn) { display: none; }
-      .hero { padding: 55px 0; } .hero-grid,.about-grid,.partner-panel,.contact-grid { grid-template-columns: 1fr; gap: 28px; }
-      .hero-art { min-height: 270px; } .smile { width: 210px; font-size: 85px; }
-      .cards,.photo-grid { grid-template-columns: 1fr; } .photo-card img { height: 250px; } section { padding: 58px 0; }
-      .partner-panel { padding: 28px; } .partner-panel .btn { justify-self: start; }
-    }
+    :root{--green:#126b4b;--green2:#0b4d38;--gold:#f2bd4b;--ink:#17231e;--muted:#5b6962;--cream:#fffaf0;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+    a{color:inherit} .wrap{width:min(1120px,92%);margin:auto}
+    header{background:var(--white);border-bottom:1px solid #e8eee9;position:sticky;top:0;z-index:5}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+    .brand{font-weight:900;color:var(--green);letter-spacing:.5px;font-size:1.12rem;text-decoration:none}
+    nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:700;font-size:.92rem;color:#34443c}
+    .hero{background:linear-gradient(115deg,rgba(7,55,39,.94),rgba(18,107,75,.82)),url('Children%201.png') center/cover;color:#fff;padding:82px 0 76px}
+    .hero-inner{max-width:720px}.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:1.8px;font-size:.82rem}
+    h1{font-size:clamp(2.35rem,6vw,4.5rem);line-height:1.04;margin:14px 0 20px}
+    .hero p{font-size:1.12rem;max-width:620px;color:#f2f7f3}
+    .btn{display:inline-block;background:var(--gold);color:#1d2b22;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:7px;margin-top:12px}
+    section{padding:66px 0}.soft{background:var(--cream)}.section-head{max-width:720px;margin-bottom:28px}
+    h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;color:var(--green2);margin:0 0 12px}
+    .lead{font-size:1.08rem;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:#fff;border:1px solid #e8eee9;border-radius:13px;overflow:hidden;box-shadow:0 8px 24px rgba(20,50,35,.06)}
+    .card img{width:100%;height:220px;object-fit:cover;display:block;background:#edf2ed}
+    .card-content{padding:20px}.card h3{margin:0 0 8px;color:var(--green2)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+    .photo{width:100%;height:360px;object-fit:cover;border-radius:14px}
+    .list{padding-left:20px}.list li{margin:9px 0}
+    .callout{background:var(--green2);color:#fff;border-radius:16px;padding:34px}
+    .callout h2{color:#fff}.callout p{color:#e8f2ec}
+    footer{background:#102d22;color:#eaf3ed;padding:30px 0}
+    footer p{margin:5px 0;color:#d4e2d9}.small{font-size:.88rem;color:#66756d}
+    @media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}nav{gap:12px}.grid,.two{grid-template-columns:1fr}.hero{padding:64px 0}.card img{height:240px}.photo{height:280px}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="MOUTHWISE UGANDA home">
-        <span class="mark">✦</span>
-        <span>MOUTHWISE UGANDA<small>ORAL HEALTH FOR EVERY COMMUNITY</small></span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#work">Our focus</a>
-        <a href="#partners">Partner with us</a>
-        <a class="btn" href="#contact">Get involved</a>
-      </nav>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">MOUTHWISE UGANDA</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#work">Our focus</a><a href="#community">Community</a><a href="#collaborate">Collaborate</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Awareness • Prevention • Community action</div>
+      <h1>Every smile deserves care.</h1>
+      <p>MOUTHWISE UGANDA is a community-focused initiative working to make oral-health knowledge easier to access, encourage prevention and support people affected by oral-health challenges.</p>
+      <a class="btn" href="#about">Discover our mission</a>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">A healthier smile starts with awareness</span>
-          <h1>Better oral health.<br><span>Stronger communities.</span></h1>
-          <p class="lead">MOUTHWISE UGANDA is an initiative focused on raising oral-health awareness, encouraging prevention, and helping connect people affected by oral diseases with information, support and care.</p>
-          <div class="actions">
-            <a class="btn" href="#partners">Partner with us</a>
-            <a class="btn light" href="#about">Learn about our mission</a>
-          </div>
-        </div>
-        <div class="hero-art" aria-label="A simple smile symbol">
-          <div class="smile">☺</div>
-          <div class="art-note">Awareness • Prevention • Support</div>
-        </div>
+  <section id="about">
+    <div class="wrap two">
+      <div>
+        <div class="eyebrow" style="color:#126b4b">Who we are</div>
+        <h2>Making oral health part of everyday health.</h2>
+        <p class="lead">Oral health is often overlooked, yet problems affecting the mouth can influence comfort, nutrition, learning, confidence and quality of life.</p>
+        <p>MOUTHWISE UGANDA aims to help close the awareness gap through clear education, practical prevention messages, community engagement and collaboration with people and organisations who share this purpose.</p>
       </div>
-    </section>
-
-    <section id="about">
-      <div class="wrap about-grid">
-        <div class="quote">
-          <strong>Oral health is part of overall health.</strong>
-          <p>Every community deserves clear information, preventive education and a stronger pathway to oral-health support.</p>
-        </div>
-        <div class="about-copy">
-          <span class="eyebrow">Who we are</span>
-          <h2>Making oral health matter.</h2>
-          <p>Oral health is often overlooked, even though problems affecting the mouth can influence comfort, nutrition, confidence, learning and everyday life. MOUTHWISE UGANDA aims to help close the awareness gap and encourage practical prevention.</p>
-          <p>We want to work with communities, health professionals, dental organisations, companies, foundations and development partners who share this goal.</p>
-          <div class="pill-list">
-            <span class="pill">Community awareness</span><span class="pill">Prevention</span><span class="pill">Education</span><span class="pill">Partnership</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="work">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Our focus</span>
-          <h2>Turning awareness into action.</h2>
-          <p>Our intended areas of work are designed to support healthier choices and stronger connections to care.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="icon">📣</div>
-            <h3>Raise awareness</h3>
-            <p>Share accessible oral-health information and help communities understand common oral diseases, risk factors and when to seek professional care.</p>
-          </article>
-          <article class="card">
-            <div class="icon">🪥</div>
-            <h3>Promote prevention</h3>
-            <p>Encourage daily oral hygiene, healthy habits, early attention to symptoms and preventive oral-health education.</p>
-          </article>
-          <article class="card">
-            <div class="icon">🤝</div>
-            <h3>Connect people to support</h3>
-            <p>Build collaborations that can help people affected by oral-health problems access reliable information, appropriate referrals and support.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="photo-section" id="smiles">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Healthy habits start young</span>
-          <h2>Every child deserves a healthy smile.</h2>
-          <p>Simple daily brushing and good oral-health education can help children build habits that last a lifetime.</p>
-        </div>
-        <div class="photo-grid">
-          <article class="photo-card">
-            <img src="https://images.pexels.com/photos/4546122/pexels-photo-4546122.jpeg?auto=compress&dpr=1&h=900&w=1400" alt="Two children brushing their teeth together in front of a bathroom mirror" loading="lazy">
-            <div class="photo-caption">
-              <h3>Learning healthy habits together</h3>
-              <p>Encouraging children to make toothbrushing part of their everyday routine.</p>
-              <div class="photo-credit">Photo: Ketut Subiyanto / <a href="https://www.pexels.com/photo/ethnic-children-cleaning-teeth-in-bathroom-together-4546122/" target="_blank" rel="noopener">Pexels</a> (free-to-use listing).</div>
-            </div>
-          </article>
-          <article class="photo-card">
-            <img src="https://images.pexels.com/photos/4546133/pexels-photo-4546133.jpeg?auto=compress&dpr=1&h=900&w=1400" alt="A young child brushing their teeth while looking in a mirror" loading="lazy">
-            <div class="photo-caption">
-              <h3>Small steps, brighter futures</h3>
-              <p>Promoting daily brushing with a toothbrush and fluoride toothpaste.</p>
-              <div class="photo-credit">Photo: Ketut Subiyanto / <a href="https://www.pexels.com/photo/african-american-kid-brushing-teeth-in-front-of-mirror-4546133/" target="_blank" rel="noopener">Pexels</a> (free-to-use listing).</div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="partner" id="partners">
-      <div class="wrap">
-        <div class="partner-panel">
-          <div>
-            <span class="eyebrow" style="background:rgba(255,255,255,.14);color:#fff">Work with us</span>
-            <h2>Let's build healthier smiles together.</h2>
-            <p>We welcome conversations with international foundations, dental and pharmaceutical companies, oral-health professionals, universities, NGOs and community organisations interested in collaboration, technical support, educational resources or funding partnerships.</p>
-          </div>
-          <a class="btn" href="#contact">Start a conversation</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="wrap contact-grid">
-        <div>
-          <span class="eyebrow">Get in touch</span>
-          <h2>Be part of the change.</h2>
-          <p>If your organisation would like to explore a partnership, support oral-health awareness or contribute expertise, we would be glad to hear from you.</p>
-        </div>
-        <div class="contact-box">
-          <h3 style="margin-top:0;color:var(--green-dark)">MOUTHWISE UGANDA</h3>
-          <p><strong>Based in:</strong> Uganda</p>
-          <p><strong>Email:</strong> <a href="mailto:REPLACE_WITH_OFFICIAL_EMAIL">REPLACE_WITH_OFFICIAL_EMAIL</a></p>
-          <p style="font-size:13px">Website contact details are being finalised. Replace the placeholder email with your approved public organisational email before publishing.</p>
-          <a class="btn" href="mailto:REPLACE_WITH_OFFICIAL_EMAIL?subject=MOUTHWISE%20UGANDA%20Partnership%20Enquiry">Email our team</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-row">
-      <span><strong>MOUTHWISE UGANDA</strong> — Better oral health, stronger communities.</span>
-      <span>© <span id="year">2026</span> MOUTHWISE UGANDA. All rights reserved.</span>
+      <img class="photo" src="Children2.png" alt="Children taking part in oral-health awareness">
     </div>
-  </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </section>
+
+  <section class="soft" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" style="color:#126b4b">What we focus on</div>
+        <h2>Knowledge that supports healthier habits.</h2>
+        <p class="lead">Our work is centred on practical, understandable oral-health information and community participation.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <img src="Children%201.png" alt="Child practising daily toothbrushing">
+          <div class="card-content"><h3>Awareness and education</h3><p>Share accessible information about oral hygiene, common oral conditions and the value of seeking appropriate dental care.</p></div>
+        </article>
+        <article class="card">
+          <img src="Children2.png" alt="Children learning about oral health">
+          <div class="card-content"><h3>Prevention</h3><p>Encourage healthy daily habits, including regular toothbrushing, sensible choices and timely professional advice.</p></div>
+        </article>
+        <article class="card">
+          <img src="Children3.png" alt="Child with toothbrush for oral-health promotion">
+          <div class="card-content"><h3>Community support</h3><p>Promote understanding, dignity and support for people experiencing oral-health difficulties.</p></div>
+        </article>
+      </div>
+      <p class="small" style="margin-top:16px">Educational information on this website does not replace an examination or advice from a qualified dental professional.</p>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="wrap two">
+      <img class="photo" src="Children3.png" alt="Young child holding a toothbrush">
+      <div>
+        <div class="eyebrow" style="color:#126b4b">Why this matters</div>
+        <h2>Stronger communities start with informed choices.</h2>
+        <p>When people have understandable information and know where to seek care, they are better equipped to protect their oral health and support the wellbeing of their families.</p>
+        <ul class="list">
+          <li>Make oral-health education easier to understand and share.</li>
+          <li>Encourage preventive habits from childhood.</li>
+          <li>Help reduce stigma around oral-health problems.</li>
+          <li>Build constructive links between communities and oral-health stakeholders.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="collaborate">
+    <div class="wrap">
+      <div class="callout">
+        <div class="eyebrow">Partnership and collaboration</div>
+        <h2>Let's make oral health matter.</h2>
+        <p>We welcome conversations with dental professionals, health organisations, schools, community groups, companies and potential supporters interested in oral-health awareness, prevention and community initiatives in Uganda.</p>
+        <p>If your organisation would like to explore a collaboration, please connect with the MOUTHWISE UGANDA team through the contact channel provided by our organisation.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>MOUTHWISE UGANDA</strong>
+    <p>Awareness. Prevention. Support. Healthier smiles.</p>
+    <p class="small" style="color:#c6d8ce">© <span id="year"></span> MOUTHWISE UGANDA. All rights reserved.</p>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
